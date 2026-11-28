@@ -18,6 +18,7 @@ def main():
         for entry in base.infolist():
             name = entry.filename.split("/", 1)[1]
             if name == "MANIFEST.json":
+                manifest_entry = entry
                 continue
             data = base.read(entry)
             if name == f"html/{BASE_MODEL}":
@@ -46,7 +47,8 @@ def main():
             output.writestr(entry, data)
             digests[name] = sha256(data).hexdigest()
         manifest = {"version": RELEASE, "modelVersion": VERSION, "files": digests}
-        output.writestr(f"{FOLDER}/MANIFEST.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        manifest_entry.filename = f"{FOLDER}/MANIFEST.json"
+        output.writestr(manifest_entry, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     with ZipFile(DIST / OUTPUT_ZIP) as output:
         assert output.testzip() is None
         assert all(sha256(output.read(f"{FOLDER}/{name}")).hexdigest() == digest
