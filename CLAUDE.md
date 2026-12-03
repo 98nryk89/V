@@ -400,3 +400,7 @@ MOTION-5の埋め込みモデルを読み取り、首の肌と襟の裏を別レ
 ## Codex: リボン先端のクリスタルを単一レイヤーに戻す
 
 下端のクリスタルの縁と金具の暗い画素がリボン側にも割り当てられ、揺れたときに残像が離れて見えた。元絵から金具とクリスタルを鎖へまとめ、リボンの縁の内側だけに布地を補った。MOTION-5 CRYSTAL は VISUAL を入力に別名で生成する。
+
+## Codex: MOTION-5 WINDOWS の外付けカメラ選択
+
+CRYSTALの埋め込みモデルをそのまま使い、Windows向け接続画面とStart-Lunaris.cmdを別ZIPに収録する。USB Webカメラの追跡は明示選択したdeviceIdをexactで指定する。Chromeが許可前に機器IDを隠す場合だけ、利用者が初回の許可ボタンで既定カメラを短時間開いて一覧を取得する。生成は `python tools/package_motion5_windows.py`。使用手順は [Windows版](docs/motion5-windows.md)。
