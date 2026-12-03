@@ -404,3 +404,7 @@ MOTION-5の埋め込みモデルを読み取り、首の肌と襟の裏を別レ
 ## Codex: MOTION-5 WINDOWS の外付けカメラ選択
 
 CRYSTALの埋め込みモデルをそのまま使い、Windows向け接続画面とStart-Lunaris.cmdを別ZIPに収録する。USB Webカメラの追跡は明示選択したdeviceIdをexactで指定する。Chromeが許可前に機器IDを隠す場合だけ、利用者が初回の許可ボタンで既定カメラを短時間開いて一覧を取得する。生成は `python tools/package_motion5_windows.py`。使用手順は [Windows版](docs/motion5-windows.md)。
+
+## Codex: 外付けUSB Webカメラ専用HTML
+
+`python tools/export_motion5_webcam.py` で、CRYSTALのモデル、Windows版のカメラ選択、Webカメラ用設定を単一HTMLへ埋め込む。外付けUSBカメラの追跡にNode.jsや中継は不要。MediaPipeの読み込みにはインターネット接続が必要。
