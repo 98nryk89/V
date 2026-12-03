@@ -1,4 +1,4 @@
-function setupWebcamPicker(input, status) {
+function setupWebcamPicker(input, status, {allowChromeDefault = false} = {}) {
   const devices = navigator.mediaDevices;
   const picker = document.getElementById('cameraDevice');
   const refresh = document.getElementById('refreshCameras');
@@ -7,6 +7,7 @@ function setupWebcamPicker(input, status) {
   const stop = document.getElementById('stop');
   let listing = 0;
   let busy = false;
+  let permissionChecked = false;
 
   async function listCameras() {
     const request = ++listing;
@@ -22,12 +23,17 @@ function setupWebcamPicker(input, status) {
       cameras.forEach((camera, index) => {
         if (camera.deviceId) picker.add(new Option(camera.label || `カメラ ${index + 1}`, camera.deviceId));
       });
-      allow.hidden = picker.options.length > 1 || !cameras.length;
+      const identified = picker.options.length > 1;
+      allow.hidden = identified || (!cameras.length && !allowChromeDefault) || permissionChecked;
+      if (allowChromeDefault && (identified || permissionChecked)) {
+        picker.add(new Option('Chromeの既定カメラ（外付けに設定済みの場合）', 'chrome-default'));
+      }
       if (Array.from(picker.options).some(option => option.value === selected)) picker.value = selected;
       if (!picker.value && !busy && !input.running) {
-        status(picker.options.length > 1
+        status(identified
           ? '外付けカメラを選択して「開始」を押してください。'
-          : cameras.length ? '初回のカメラ許可を行うとカメラを選択できます。'
+          : permissionChecked ? 'Chromeがカメラ名を取得できませんでした。外付けをChromeの既定に設定してから、一覧で「Chromeの既定カメラ」を選んでください。'
+            : cameras.length ? '初回のカメラ許可を行ってください。'
             : 'カメラが見つかりません。USB接続とWindowsのカメラ権限を確認してください。');
       }
     } catch (error) {
@@ -50,13 +56,17 @@ function setupWebcamPicker(input, status) {
   picker.onchange = updateControls;
   refresh.onclick = refreshList;
   allow.onclick = async () => {
+    if (busy || input.running) return;
     busy = true;
     updateControls();
     let probe;
     try {
       probe = await devices.getUserMedia({video: true, audio: false});
+      permissionChecked = allowChromeDefault;
       await listCameras();
-      status('一覧から外付けカメラを選択してください。');
+      if (!picker.value) status(picker.options.length > (allowChromeDefault ? 2 : 1)
+        ? '一覧から外付けカメラを選択してください。'
+        : '外付けが一覧にない場合は、Chromeの設定で外付けを既定にしてください。');
     } catch (error) {
       status('カメラの許可を取得できません。ChromeとWindowsの設定を確認してください。');
     } finally {

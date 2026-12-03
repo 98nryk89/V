@@ -408,3 +408,5 @@ CRYSTALの埋め込みモデルをそのまま使い、Windows向け接続画面
 ## Codex: 外付けUSB Webカメラ専用HTML
 
 `python tools/export_motion5_webcam.py` で、CRYSTALのモデル、Windows版のカメラ選択、Webカメラ用設定を単一HTMLへ埋め込む。外付けUSBカメラの追跡にNode.jsや中継は不要。MediaPipeの読み込みにはインターネット接続が必要。
+
+USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループバックHTTPを開ける。Chromeが許可後も機器IDを返さない場合に備え、Chrome側で設定した既定カメラを利用者が明示的に選ぶ経路も提供する。名前付き機器の選択は引き続きexactを使う。
