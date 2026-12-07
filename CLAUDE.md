@@ -414,3 +414,7 @@ USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループ�
 ## Codex: MOTION-5 NARI
 
 色ムラを落とした提供PNGを既存の正面絵と広い衣装の座標に登録し、元の動きと各パーツのアルファを保って全可視テクスチャを更新した。静止画にない瞬き・口形などは既存の形を使い、色を合わせる。USB版からの再生成は `python tools/export_motion5_nari.py`。詳細は [MOTION-5 NARI](docs/motion5-nari.md)。
+
+## Codex: NARIのフクロウ側の胸元の毛束
+
+胸元の襟を横切る毛束が髪レイヤーの境界で途切れ、透けた部分に衣装が見えていた。ナリベースの対応画素から二つの毛束を局所的に補い、既存の髪と同じ変形で動かす。再生成は `python tools/export_motion5_nari_hair.py`。比較は `docs/motion5-nari-hair-comparison.png`。
