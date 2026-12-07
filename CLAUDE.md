@@ -418,3 +418,5 @@ USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループ�
 ## Codex: NARIのフクロウ側の胸元の毛束
 
 胸元の襟を横切る毛束が髪レイヤーの境界で途切れ、透けた部分に衣装が見えていた。ナリベースの対応画素から二つの毛束を局所的に補い、既存の髪と同じ変形で動かす。再生成は `python tools/export_motion5_nari_hair.py`。比較は `docs/motion5-nari-hair-comparison.png`。
+
+ナリベースの左右の長い銀髪は、元の毛先の切り抜きへ色を移すだけでは細い先端がつながらない。胸元から腰までの左右の毛束を周囲の衣装との境目ごと位置合わせし、元画像の連続した形を使う。位置合わせの変位を滑らかにして細い毛先の曲線を保つ。再生成は `python tools/export_motion5_nari_front_hair.py`。比較は `docs/motion5-nari-silver-comparison.png`。

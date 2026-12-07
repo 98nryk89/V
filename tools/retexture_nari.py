@@ -15,7 +15,7 @@ EXPRESSION_PREFIXES = ("mouth_v", "owl_lid_")
 HIDDEN_PAINT = {"hair_under_face", "neck_underlap", "collar_underlap"}
 
 
-def alignment(reference, new, affine):
+def alignment(reference, new, affine, *, flow_smoothing=1.2):
     """Refine the reference-to-artwork map with local luminance registration."""
     h, w = reference.shape[:2]
     yy, xx = np.indices((h, w), dtype=np.float32)
@@ -34,7 +34,7 @@ def alignment(reference, new, affine):
     flow_model = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     flow_model.setFinestScale(0)
     flow = flow_model.calc(old_gray, new_gray, None)
-    flow = cv2.GaussianBlur(np.clip(flow, -36, 36), (0, 0), 1.2)
+    flow = cv2.GaussianBlur(np.clip(flow, -36, 36), (0, 0), flow_smoothing)
     x = xx + flow[..., 0]
     y = yy + flow[..., 1]
     return (
