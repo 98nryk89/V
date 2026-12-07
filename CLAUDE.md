@@ -432,3 +432,5 @@ USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループ�
 ## Codex: NARIの外側タッセル・時計・袖の動き
 
 フクロウ側の外側の房に既存の房と同じ物理設定を適用し、時計本体はナリベースの胴体画像に残した。時計の下の宝石は既存の揺れを維持。既存の上下移動用ばねを使って肩から腕の外側を左右それぞれ最大4モデルpxだけ上下させる。再生成は `python tools/export_motion5_nari_costume.py`。比較は `docs/motion5-nari-costume-comparison.png`。
+
+肩外側は胴体の新旧画像の境界で透けと二重輪郭が出ていたため、外側の継ぎ目を上へ移し、ナリベースの透過輪郭を使用する。衣装内部には旧画像の下地を残し、輪郭の外側だけを抑える。フクロウ、アクセサリ、袖の動きは維持。再生成は `python tools/export_motion5_nari_shoulders.py`。
