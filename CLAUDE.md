@@ -424,3 +424,7 @@ USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループ�
 ## Codex: NARIの前垂れを元画像一枚に戻す
 
 毛先の局所補完では元画像の形が出なかったため、胸元のつなぎ目より下にある銀髪・衣装・装飾を提供PNGの一枚の画像へ差し替えた。位置合わせはメッシュに適用し、つなぎ目より下のRGBAは提供PNGと一致する。旧パーツの下側は透過にし、胸下は胴体と一緒に動く。頭・表情・追跡設定は既存のNARIから引き継ぐ。`python tools/export_motion5_nari_base_front.py` で配布ZIPを再生成する。
+
+## Codex: NARIのアクセサリの揺れを復元
+
+一枚絵にした胸下の画像から懐中時計・宝石・房など、旧版で揺れていた6パーツを切り出した。房の振幅や物理設定は引き継ぎ、支点だけナリベースの取付位置に合わせた。銀髪の形を保ち、飾りの直下に限って下地を補完する。生成は `python tools/export_motion5_nari_accessories.py`。比較は `docs/motion5-nari-sway-comparison.png`。
