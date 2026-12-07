@@ -410,3 +410,7 @@ CRYSTALの埋め込みモデルをそのまま使い、Windows向け接続画面
 `python tools/export_motion5_webcam.py` で、CRYSTALのモデル、Windows版のカメラ選択、Webカメラ用設定を単一HTMLへ埋め込む。外付けUSBカメラの追跡にNode.jsや中継は不要。MediaPipeの読み込みにはインターネット接続が必要。
 
 USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループバックHTTPを開ける。Chromeが許可後も機器IDを返さない場合に備え、Chrome側で設定した既定カメラを利用者が明示的に選ぶ経路も提供する。名前付き機器の選択は引き続きexactを使う。
+
+## Codex: MOTION-5 NARI
+
+色ムラを落とした提供PNGを既存の正面絵と広い衣装の座標に登録し、元の動きと各パーツのアルファを保って全可視テクスチャを更新した。静止画にない瞬き・口形などは既存の形を使い、色を合わせる。USB版からの再生成は `python tools/export_motion5_nari.py`。詳細は [MOTION-5 NARI](docs/motion5-nari.md)。
