@@ -420,3 +420,7 @@ USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループ�
 胸元の襟を横切る毛束が髪レイヤーの境界で途切れ、透けた部分に衣装が見えていた。ナリベースの対応画素から二つの毛束を局所的に補い、既存の髪と同じ変形で動かす。再生成は `python tools/export_motion5_nari_hair.py`。比較は `docs/motion5-nari-hair-comparison.png`。
 
 ナリベースの左右の長い銀髪は、元の毛先の切り抜きへ色を移すだけでは細い先端がつながらない。胸元から腰までの左右の毛束を周囲の衣装との境目ごと位置合わせし、元画像の連続した形を使う。位置合わせの変位を滑らかにして細い毛先の曲線を保つ。再生成は `python tools/export_motion5_nari_front_hair.py`。比較は `docs/motion5-nari-silver-comparison.png`。
+
+## Codex: NARIの前垂れを元画像一枚に戻す
+
+毛先の局所補完では元画像の形が出なかったため、胸元のつなぎ目より下にある銀髪・衣装・装飾を提供PNGの一枚の画像へ差し替えた。位置合わせはメッシュに適用し、つなぎ目より下のRGBAは提供PNGと一致する。旧パーツの下側は透過にし、胸下は胴体と一緒に動く。頭・表情・追跡設定は既存のNARIから引き継ぐ。`python tools/export_motion5_nari_base_front.py` で配布ZIPを再生成する。
