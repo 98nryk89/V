@@ -65,7 +65,8 @@ HAIR = [
 ]
 
 
-def attach(rig):
+def attach(rig, cuts=CUTS, motion_templates=None):
+    motion_templates = motion_templates or {}
     parts = {part["id"]: part for part in rig["parts"]}
     body = parts["nari_original_lower_body"]
     pixels = decode(body)
@@ -74,7 +75,7 @@ def attach(rig):
     hair = np.maximum.reduce([poly_mask(source_shape, p) for p in HAIR])[BLEND_START:]
     mattes = {}
     occupied = np.zeros((h, w), np.float32)
-    for name, (_, shapes) in CUTS.items():
+    for name, (_, shapes) in cuts.items():
         matte = np.maximum.reduce([poly_mask(source_shape, p) for p in shapes])[BLEND_START:]
         matte *= (1-hair)
         matte = np.minimum(matte, 1-occupied)
@@ -89,7 +90,7 @@ def attach(rig):
     body_image = pixels.copy()
     body_image[hidden > 0, :3] = backing[hidden > 0]
     encode(body, body_image)
-    for name, (anchor, _) in CUTS.items():
+    for name, (anchor, _) in cuts.items():
         matte = mattes[name]
         alpha = np.rint(matte*pixels[..., 3]).astype(np.uint8)
         x, y, width, height = cv2.boundingRect(alpha)
@@ -103,7 +104,7 @@ def attach(rig):
         mesh = make_mesh(crop[..., 3]/255.0, x, y+BLEND_START, 5)
         coords = np.array(mesh["verts"]).reshape(-1,2)
         mesh["verts"] = ((coords-[TX,TY])/SCALE).ravel().round(3).tolist()
-        moving = copy.deepcopy(parts[name])
+        moving = copy.deepcopy(parts[motion_templates.get(name, name)])
         moving.update(id="nari_sway_"+name, z=9,
                       bbox=[(x-TX)/SCALE,(y+BLEND_START-TY)/SCALE,width/SCALE,height/SCALE],
                       mesh=mesh)

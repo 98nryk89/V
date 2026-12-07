@@ -428,3 +428,7 @@ USB専用版は `Start-Webcam.cmd` からWindows標準のPowerShellでループ�
 ## Codex: NARIのアクセサリの揺れを復元
 
 一枚絵にした胸下の画像から懐中時計・宝石・房など、旧版で揺れていた6パーツを切り出した。房の振幅や物理設定は引き継ぎ、支点だけナリベースの取付位置に合わせた。銀髪の形を保ち、飾りの直下に限って下地を補完する。生成は `python tools/export_motion5_nari_accessories.py`。比較は `docs/motion5-nari-sway-comparison.png`。
+
+## Codex: NARIの外側タッセル・時計・袖の動き
+
+フクロウ側の外側の房に既存の房と同じ物理設定を適用し、時計本体はナリベースの胴体画像に残した。時計の下の宝石は既存の揺れを維持。既存の上下移動用ばねを使って肩から腕の外側を左右それぞれ最大4モデルpxだけ上下させる。再生成は `python tools/export_motion5_nari_costume.py`。比較は `docs/motion5-nari-costume-comparison.png`。
